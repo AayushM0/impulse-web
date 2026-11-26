@@ -493,13 +493,17 @@ function pushSparkle(list: Sparkle[], next: Sparkle, max = MAX_SPARKS): Sparkle[
   return [...list.slice(0, oldest), ...list.slice(oldest + 1), next]
 }
 
-/** "#f0a" / "#ff00aa" → [r, g, b] in 0..1. Anything unparsable is black. */
+const hexCache = new Map<string, [number, number, number]>()
 function hexToRgb(hex: string): [number, number, number] {
+  const cached = hexCache.get(hex)
+  if (cached) return cached
   let h = hex.trim().replace(/^#/, "")
   if (h.length === 3) h = h.split("").map((c) => c + c).join("")
   if (!/^[0-9a-fA-F]{6}$/.test(h)) return [0, 0, 0]
   const v = parseInt(h, 16)
-  return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255]
+  const res: [number, number, number] = [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255]
+  hexCache.set(hex, res)
+  return res
 }
 
 /** The idle lamp: wanders the sky on incommensurate sines, never closing a loop. */
@@ -551,6 +555,7 @@ export default function HalftoneNebula({
   const [failed, setFailed] = React.useState(false)
   const [generation, setGeneration] = React.useState(0)
   const [reduced, setReduced] = React.useState(false)
+  const [canvasReady, setCanvasReady] = React.useState(false)
 
   React.useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -599,46 +604,87 @@ export default function HalftoneNebula({
       return
     }
 
-    const compile = (type: number, src: string) => {
-      const s = gl.createShader(type)
-      if (!s) return null
-      gl.shaderSource(s, src)
-      gl.compileShader(s)
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-        console.error("halftone-nebula:", gl.getShaderInfoLog(s))
-        gl.deleteShader(s)
-        return null
+    let program: WebGLProgram | null = null
+    let ext: { COMPLETION_STATUS_KHR: number } | null = null
+    let ready = false
+    let compiling = false
+    let checkAttempts = 0
+    let tuned: readonly [WebGLUniformLocation | null, keyof NebulaParams, string][] = []
+    let U: Record<string, WebGLUniformLocation | null> = {}
+    let vao: WebGLVertexArrayObject | null = null
+
+    const startCompile = () => {
+      if (compiling || program) return
+      compiling = true
+
+      const vs = gl.createShader(gl.VERTEX_SHADER)
+      if (!vs) {
+        setFailed(true)
+        return
       }
-      return s
-    }
-    const vs = compile(gl.VERTEX_SHADER, VERT)
-    const fs = compile(gl.FRAGMENT_SHADER, FRAG)
-    const program = vs && fs ? gl.createProgram() : null
-    if (!program || !vs || !fs) {
-      setFailed(true)
-      return
-    }
-    gl.attachShader(program, vs)
-    gl.attachShader(program, fs)
-    gl.linkProgram(program)
-    gl.deleteShader(vs)
-    gl.deleteShader(fs)
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      console.error("halftone-nebula:", gl.getProgramInfoLog(program))
-      gl.deleteProgram(program)
-      setFailed(true)
-      return
+      gl.shaderSource(vs, VERT)
+      gl.compileShader(vs)
+
+      const fs = gl.createShader(gl.FRAGMENT_SHADER)
+      if (!fs) {
+        gl.deleteShader(vs)
+        setFailed(true)
+        return
+      }
+      gl.shaderSource(fs, FRAG)
+      gl.compileShader(fs)
+
+      const prog = gl.createProgram()
+      if (!prog) {
+        gl.deleteShader(vs)
+        gl.deleteShader(fs)
+        setFailed(true)
+        return
+      }
+      gl.attachShader(prog, vs)
+      gl.attachShader(prog, fs)
+      gl.linkProgram(prog)
+      gl.deleteShader(vs)
+      gl.deleteShader(fs)
+
+      program = prog
+      ext = gl.getExtension("KHR_parallel_shader_compile") as { COMPLETION_STATUS_KHR: number } | null
     }
 
-    const loc = (n: string) => gl.getUniformLocation(program, n)
-    const tuned = UNIFORMS.map(([k, kind]) => [loc(uName(k)), k, kind] as const)
-    const U = {
-      res: loc("uRes"), dpr: loc("uDpr"), time: loc("uTime"),
-      pointer: loc("uPointer"), pointerOn: loc("uPointerOn"), look: loc("uLook"),
-      sparkCount: loc("uSparkCount"), spark: loc("uSpark"), sparkB: loc("uSparkB"),
-      ripple: loc("uRipple"), planet: loc("uPlanet"),
+    const checkProgramLinked = (): boolean => {
+      if (ready) return true
+      if (!program) {
+        startCompile()
+        return false
+      }
+      if (ext) {
+        const completed = gl.getProgramParameter(program, ext.COMPLETION_STATUS_KHR)
+        if (!completed) return false
+      } else if (checkAttempts < 2) {
+        checkAttempts++
+        return false
+      }
+
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.error("halftone-nebula:", gl.getProgramInfoLog(program))
+        gl.deleteProgram(program)
+        setFailed(true)
+        return false
+      }
+
+      const loc = (n: string) => gl.getUniformLocation(program!, n)
+      tuned = UNIFORMS.map(([k, kind]) => [loc(uName(k)), k, kind] as const)
+      U = {
+        res: loc("uRes"), dpr: loc("uDpr"), time: loc("uTime"),
+        pointer: loc("uPointer"), pointerOn: loc("uPointerOn"), look: loc("uLook"),
+        sparkCount: loc("uSparkCount"), spark: loc("uSpark"), sparkB: loc("uSparkB"),
+        ripple: loc("uRipple"), planet: loc("uPlanet"),
+      }
+      vao = gl.createVertexArray()
+      ready = true
+      setCanvasReady(true)
+      return true
     }
-    const vao = gl.createVertexArray()
 
     // ---- sizing, from the element rather than the window --------------------
     let cssW = 1
@@ -654,7 +700,7 @@ export default function HalftoneNebula({
         canvas.width = w
         canvas.height = h
       }
-      if (reduced) paint()
+      if (reduced && ready) paint()
     }
 
     // ---- the sky ------------------------------------------------------------
@@ -751,6 +797,7 @@ export default function HalftoneNebula({
 
     // ---- one frame ----------------------------------------------------------
     const paint = () => {
+      if (!ready && !checkProgramLinked()) return
       const p = paramsRef.current
       const key = p.seed + ":" + p.sparkles
       if (key !== laidOut) {
@@ -817,10 +864,14 @@ export default function HalftoneNebula({
     const frame = () => {
       raf = 0
       paint()
-      if (visible && !document.hidden && !pausedRef.current) raf = requestAnimationFrame(frame)
+      if (!ready) {
+        raf = requestAnimationFrame(frame)
+        return
+      }
+      if (visible && !document.hidden && !pausedRef.current && !reduced) raf = requestAnimationFrame(frame)
     }
     const wake = () => {
-      if (!reduced && !raf && visible && !document.hidden && !pausedRef.current) raf = requestAnimationFrame(frame)
+      if (!raf && visible && !document.hidden && !pausedRef.current) raf = requestAnimationFrame(frame)
     }
     const stop = () => {
       if (raf) {
@@ -842,13 +893,8 @@ export default function HalftoneNebula({
     const observer = new ResizeObserver(resize)
     observer.observe(canvas)
 
-    // Paint before the first rAF so nothing ever flashes an empty canvas.
-    paint()
-    if (reduced || pausedRef.current) {
-      // Nothing moves; one frame is the whole piece.
-    } else {
-      wake()
-    }
+    // Defer first frame to rAF so initial mount and CSS animations start without main-thread stall
+    wake()
 
     return () => {
       cancelAnimationFrame(raf)
@@ -865,7 +911,7 @@ export default function HalftoneNebula({
       root.removeEventListener("pointercancel", onLeave)
       canvas.removeEventListener("webglcontextlost", onLost)
       canvas.removeEventListener("webglcontextrestored", onRestored)
-      gl.deleteVertexArray(vao)
+      if (vao) gl.deleteVertexArray(vao)
       gl.deleteProgram(program)
     }
   }, [interactive, reduced, generation, maxDpr])
@@ -899,7 +945,13 @@ export default function HalftoneNebula({
           }}
         />
       ) : (
-        <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 block h-full w-full" />
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className={`absolute inset-0 block h-full w-full transition-opacity duration-700 ease-out ${
+            canvasReady ? "opacity-100" : "opacity-0"
+          }`}
+        />
       )}
       {children ? (
         <div className="pointer-events-none relative z-10 flex h-full w-full flex-col">{children}</div>

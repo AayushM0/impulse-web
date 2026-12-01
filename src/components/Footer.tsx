@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { gsap, ScrollTrigger } from 'gsap/all';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -79,17 +80,14 @@ export default function Footer() {
     const chars = target.querySelectorAll('.footer-nav-char');
     if (!chars.length) return;
     gsap.killTweensOf(chars);
-    chars.forEach((char, i) => {
-      const tilt = gsap.utils.random(-8, 8);
-      gsap.to(char, {
-        scale: 1.15,
-        rotation: tilt,
-        duration: 0.2,
-        delay: i * 0.02,
-        ease: 'power2.out',
-        yoyo: true,
-        repeat: 1,
-      });
+    gsap.to(chars, {
+      scale: 1.15,
+      rotation: () => gsap.utils.random(-8, 8),
+      duration: 0.2,
+      stagger: 0.02,
+      ease: 'power2.out',
+      yoyo: true,
+      repeat: 1,
     });
   };
 
@@ -166,6 +164,12 @@ export default function Footer() {
       transformOrigin: 'bottom center',
     });
 
+    const scaleYTo = gsap.quickTo(wordmarkEl, 'scaleY', {
+      duration: 0.1,
+      ease: 'power1.out',
+      overwrite: 'auto',
+    });
+
     let hasBounced = false;
     const st = ScrollTrigger.create({
       trigger: footerEl,
@@ -195,12 +199,7 @@ export default function Footer() {
               ? 0.15 + self.progress * 1.15 + velStretch
               : 0.15 + self.progress * 0.95;
           const targetScaleY = Math.max(0.15, Math.min(baseTarget, 1.4));
-          gsap.to(wordmarkEl, {
-            scaleY: targetScaleY,
-            duration: 0.1,
-            ease: 'power1.out',
-            overwrite: 'auto',
-          });
+          scaleYTo(targetScaleY);
         }
       },
       onLeave: () => {

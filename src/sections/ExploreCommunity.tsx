@@ -134,7 +134,7 @@ export default function ExploreCommunity() {
               <div
                 key={card.title}
                 ref={(el) => (cardRefs.current[idx] = el)}
-                className="absolute pointer-events-auto"
+                className="absolute pointer-events-auto lg:will-change-transform"
                 style={{
                   left: `${slot.left}%`,
                   top: `${slot.top}%`,

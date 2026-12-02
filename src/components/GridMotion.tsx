@@ -269,12 +269,11 @@ export default function GridMotion({
     if (motion.intro >= 1) plane.style.opacity = '1';
 
     let cachedRect: DOMRect | null = null;
-    const updateRect = () => {
-      cachedRect = root.getBoundingClientRect();
+    const invalidateRect = () => {
+      cachedRect = null;
     };
-    updateRect();
-    window.addEventListener('resize', updateRect, { passive: true });
-    window.addEventListener('scroll', updateRect, { passive: true });
+    window.addEventListener('resize', invalidateRect, { passive: true });
+    window.addEventListener('scroll', invalidateRect, { passive: true });
 
     const frame = (now: number) => {
       raf = 0;
@@ -288,8 +287,8 @@ export default function GridMotion({
         plane.style.opacity = String(1 - (1 - motion.intro) ** 3);
       }
 
-      if (!cachedRect) updateRect();
-      const rect = cachedRect!;
+      if (!cachedRect) cachedRect = root.getBoundingClientRect();
+      const rect = cachedRect;
       const scale = rect.width ? root.clientWidth / rect.width : 1;
       const halfWidth = root.clientWidth / 2 || 1;
       const halfHeight = root.clientHeight / 2 || 1;
@@ -377,8 +376,8 @@ export default function GridMotion({
       wakeRef.current = () => {};
       stopRef.current = () => {};
       visibility.disconnect();
-      window.removeEventListener('resize', updateRect);
-      window.removeEventListener('scroll', updateRect);
+      window.removeEventListener('resize', invalidateRect);
+      window.removeEventListener('scroll', invalidateRect);
     };
   }, [layout, tiles, rowItems]);
 

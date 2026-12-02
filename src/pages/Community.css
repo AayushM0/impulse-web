@@ -30,7 +30,6 @@
   transform: translateY(40px) scale(0.96);
   transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.62s cubic-bezier(0.18, 1.25, 0.3, 1);
-  will-change: transform, opacity;
 }
 
 .community-reveal.is-visible {
@@ -79,7 +78,6 @@
               border-color 0.25s ease,
               box-shadow 0.28s ease,
               background-color 0.25s ease;
-  will-change: transform, opacity;
 }
 
 .community-value-card:nth-child(4) { grid-column: 2 / span 2; }
@@ -343,8 +341,6 @@
   background: #0E1626;
   border: 1px solid #1E2A44;
   border-radius: 999px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
   max-width: 100%;
 }
@@ -434,8 +430,6 @@
   border-radius: 22px;
   background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(96, 165, 250, 0.06), transparent 70%),
               #0E1626;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
@@ -548,7 +542,6 @@
   transform: translateY(42px) scale(0.92);
   transition: opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.52s cubic-bezier(0.18, 1.25, 0.3, 1);
-  will-change: transform, opacity;
 }
 
 .community-member-card.is-visible {

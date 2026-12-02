@@ -321,8 +321,7 @@ export default function Footer() {
               fontFamily: "'TheSansMono', monospace",
               letterSpacing: '0.05em',
               textShadow:
-                '0 1px 2px rgba(255, 255, 255, 0.2), 0 4px 12px rgba(0, 0, 0, 0.7), 0 16px 32px rgba(0, 0, 0, 0.85), 0 32px 64px rgba(0, 0, 0, 0.95)',
-              filter: 'drop-shadow(0 16px 24px rgba(0, 0, 0, 0.8))',
+                '0 1px 2px rgba(255, 255, 255, 0.2), 0 4px 12px rgba(0, 0, 0, 0.7), 0 16px 32px rgba(0, 0, 0, 0.85)',
             }}
           >
             <span>IM</span>

@@ -48,7 +48,7 @@ export default function ConnectWithUs() {
     let animId = 0;
     let width = 0;
     let height = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const mouse = { x: -1000, y: -1000, active: false };
 
@@ -204,9 +204,11 @@ export default function ConnectWithUs() {
           waveGrad.addColorStop(0.8, 'rgba(232, 121, 249, 0.45)');
           waveGrad.addColorStop(1, 'rgba(37, 99, 235, 0)');
           ctx.strokeStyle = waveGrad;
+          ctx.lineWidth = 4.5;
+          ctx.globalAlpha = 0.25;
+          ctx.stroke();
           ctx.lineWidth = 1.8;
-          ctx.shadowColor = '#60a5fa';
-          ctx.shadowBlur = 9;
+          ctx.globalAlpha = 1;
         } else {
           waveGrad.addColorStop(0, 'rgba(219, 39, 119, 0)');
           waveGrad.addColorStop(0.25, 'rgba(244, 114, 182, 0.4)');
@@ -214,15 +216,15 @@ export default function ConnectWithUs() {
           waveGrad.addColorStop(0.85, 'rgba(168, 85, 247, 0.4)');
           waveGrad.addColorStop(1, 'rgba(219, 39, 119, 0)');
           ctx.strokeStyle = waveGrad;
+          ctx.lineWidth = 4;
+          ctx.globalAlpha = 0.22;
+          ctx.stroke();
           ctx.lineWidth = 1.4;
-          ctx.shadowColor = '#f472b6';
-          ctx.shadowBlur = 8;
+          ctx.globalAlpha = 1;
         }
 
         ctx.stroke();
       }
-
-      ctx.shadowBlur = 0;
 
       // 2. Draw dynamic constellation links between nearby particles
       const activePositions: Array<{ x: number; y: number; color: string; alpha: number }> = [];
@@ -305,14 +307,18 @@ export default function ConnectWithUs() {
 
         ctx.globalAlpha = 1;
 
-        // Draw comet head
+        // Draw comet glow + head without CPU shadowBlur
+        ctx.beginPath();
+        ctx.arc(cx, cy, comet.size * 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = comet.color;
+        ctx.globalAlpha = 0.25;
+        ctx.fill();
+
         ctx.beginPath();
         ctx.arc(cx, cy, comet.size, 0, Math.PI * 2);
         ctx.fillStyle = '#FFFFFF';
-        ctx.shadowColor = comet.color;
-        ctx.shadowBlur = 15;
+        ctx.globalAlpha = 1;
         ctx.fill();
-        ctx.shadowBlur = 0;
       }
       }
 

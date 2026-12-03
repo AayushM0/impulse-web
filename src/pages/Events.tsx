@@ -25,7 +25,8 @@ const upcomingEvents = [
     locationNote: 'Venue to be confirmed',
     team: '2–4 per team',
     rewards: '₹1 lakh+ prize pool (in-kind + cash)',
-    registrationNote: 'Registration opens 1 Nov 2026 · Link to be announced',
+    registrationNote: 'Registration opens 1 Nov 2026',
+    registrationUrl: 'https://unstop.com/o/yMCDfb3?utm_medium=Share&utm_source=ektayad92074&utm_campaign=Online_coding_challenge',
     href: '/events/shark-hack',
   },
 ];
@@ -155,7 +156,22 @@ export default function Events() {
                       <li><Trophy aria-hidden="true" />{event.rewards}</li>
                     </ul>
                     <Link to={event.href} className="event-card-link" aria-label={'View ' + event.title + ' details'}>View event <ArrowUpRight aria-hidden="true" /></Link>
-                    <p className="event-card-registration">{event.registrationNote}</p>
+                    <p className="event-card-registration">
+                      {event.registrationNote}
+                      {event.registrationUrl && (
+                        <>
+                          {' · '}
+                          <a
+                            href={event.registrationUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline hover:text-white transition-colors"
+                          >
+                            Register on Unstop ↗
+                          </a>
+                        </>
+                      )}
+                    </p>
                   </div>
                 </article>
               ))}

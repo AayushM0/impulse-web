@@ -85,6 +85,7 @@ const Tile = ({ tile }: { tile: TileData }) => (
         alt={tile.alt}
         style={tile.position ? { objectPosition: tile.position } : undefined}
         draggable={false}
+        loading="lazy"
         decoding="async"
       />
     )}

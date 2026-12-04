@@ -67,16 +67,14 @@ export default function EventsMeshBackground({ paused = false }: { paused?: bool
             const alpha = (.09 + edge * .43) * light * quietCenter;
             const radius = (mobile ? .65 : .75) + edge * .35;
             context.globalAlpha = alpha;
-            context.beginPath();
-            context.arc(x, y, radius, 0, Math.PI * 2);
-            context.fill();
+            const d = radius * 2;
+            context.fillRect(x - radius, y - radius, d, d);
 
             // A restrained halo on the crests gives depth without a blurred background.
             if (row % 3 === 0 && column % 2 === 0 && edge > .5) {
+              const hr = radius * 2.5;
               context.globalAlpha = alpha * .1;
-              context.beginPath();
-              context.arc(x, y, radius * 2.5, 0, Math.PI * 2);
-              context.fill();
+              context.fillRect(x - hr, y - hr, hr * 2, hr * 2);
             }
           }
         }

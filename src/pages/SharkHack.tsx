@@ -9,47 +9,45 @@ import { useEventReveals } from '@/hooks/useEventReveals';
 import './SharkHack.css';
 
 
-// Participant-facing content from SHARK HACK (1).docx and explicit user updates.
-// Overall prize pool confirmed by the user; individual place amounts are not specified.
-// Schedule follows the user's updated timeline; venue and rules are still pending.
+const UNSTOP_URL =
+  'https://unstop.com/o/yMCDfb3?utm_medium=Share&utm_source=ektayad92074&utm_campaign=Online_coding_challenge';
+const WHATSAPP_GUIDELINES_URL = 'https://chat.whatsapp.com/JE26QPC5gfeC28aDUTcE4S';
+const WHATSAPP_CONNECT_URL = 'https://chat.whatsapp.com/J9k8UQjyQto3NymZOk2v1R';
+
 const finaleDate = '23 January 2027';
 const timeline = [
-  { title: 'Registrations Open', timing: '01 November 2026', description: 'Registration opens for teams participating in SHARK HACK.', icon: Users },
-  { title: 'Problem Statements Released', timing: '01 December 2026', description: 'Problem statements are announced, and PPT/prototype submissions begin.', icon: FileText },
-  { title: 'Registration & Submission Deadline', timing: '05 January 2027', description: 'Final day for registrations and submission of the required PPT or prototype.', icon: Clock3 },
-  { title: 'Shortlist Announcement', timing: '11 January 2027', description: 'Shortlisted teams are announced following the evaluation process.', icon: CheckCircle2 },
-  { title: 'Mentorship Rounds', timing: '13\u201315 January 2027', description: 'Selected teams receive mentorship and guidance to refine their solutions.', icon: GraduationCap },
-  { title: 'Finalists Announced', timing: '17 January 2027', description: 'The teams advancing to the Grand Finale are announced.', icon: ClipboardList },
-  { title: 'Grand Finale', timing: '23 January 2027', location: 'Delhi', description: 'Finalist teams compete at the SHARK HACK Grand Finale in Delhi.', icon: Trophy },
+  { title: 'Stage 1: Online Submission (Live)', timing: '03 Dec 2026 – 10 Jan 2027', description: 'Submit both the official PPT template (on Unstop) and a working prototype (deployed link or GitHub repo) by 10 Jan 2027, 11:59 PM IST.', icon: FileText },
+  { title: 'Shortlist Announcement', timing: 'Top 75 Teams', description: 'Top 75 teams from Stage 1 are shortlisted for the offline Grand Finale in Delhi NCR.', icon: CheckCircle2 },
+  { title: 'Stage 2: The Shark Room (Grand Finale)', timing: '23 January 2027 · 9:00 AM – 7:00 PM IST', location: 'Delhi NCR', description: 'Shortlisted teams pitch & demo live to the Sharks, followed by jury Q&A, Impulse Credits negotiation, stand-up comedy, and the same-day award ceremony.', icon: Trophy },
 ];
 
 const sharkRoom = [
-  { label: 'Pitch', icon: Mic2, title: 'Tell the story behind your solution.', description: 'Present your solution to the judging panel. Explain the problem, who it helps and why someone would choose what you’ve built.', caption: 'Explain the problem. Communicate the value.' },
-  { label: 'Demo', icon: MonitorPlay, title: 'Show your prototype in action.', description: 'Demonstrate what you have built and how it works. Give the judges a clear view of your solution beyond the presentation.', caption: 'Bring your solution to life.' },
-  { label: 'Answer', icon: MessagesSquare, title: 'Take questions from the Sharks.', description: 'The judges will challenge your approach. Be ready to explain what makes your solution different, whether it can work and who benefits.', caption: 'Know your product. Defend your choices.' },
-  { label: 'Negotiate', icon: Handshake, title: 'Make the case for its value.', description: 'Receive offers in Impulse Credits and negotiate with the Sharks. These are competition credits, not real money; you are not selling your company.', caption: 'Offer rules and final scoring are still to be confirmed.' },
+  { label: 'Pitch', icon: Mic2, title: 'Tell the story behind your solution.', description: 'Present your solution to the judging panel. Explain the problem, who it helps and why someone would choose what you’ve built.', caption: 'Judged on innovation, feasibility, business potential & pitching.' },
+  { label: 'Demo', icon: MonitorPlay, title: 'Show your prototype in action.', description: 'Demonstrate what you have built and how it works. Give the judges a clear view of your working prototype beyond the presentation.', caption: 'Execution and problem-solving carry equal weight.' },
+  { label: 'Answer', icon: MessagesSquare, title: 'Take questions from the Sharks.', description: 'The judges will challenge your approach in live jury Q&A. Be ready to explain what makes your solution different and scalable.', caption: 'Know your product. Defend your choices.' },
+  { label: 'Negotiate', icon: Handshake, title: 'Earn Impulse Credits.', description: 'Sharks award Impulse Credits during your pitch. The team with the highest total credits wins at the same-day award ceremony.', caption: 'Competition credits, not real equity or money.' },
 ];
 
 const faqs = [
   {
-    question: 'Do I need a project or PPT to register?',
-    answer: 'No. A PPT or solution is not required during registration. Problem statements are released and submissions open on 1 December 2026. Team registration and PPT/prototype submissions close on 5 January 2027.',
+    question: 'What do I need to submit in Stage 1?',
+    answer: 'You must submit both the official PPT (using the template on Unstop) and a working prototype (either a deployed link or a GitHub repository) by 10 January 2027, 11:59 PM IST. Both are compulsory for shortlisting.',
   },
   {
-    question: 'Who can participate?',
-    answer: 'Shark Hack is an All-India hackathon with teams of 2–4 participants. Detailed eligibility, college requirements and the individual or team registration process are still to be confirmed in the official rulebook.',
+    question: 'Who is eligible to participate?',
+    answer: 'Shark Hack is open to all college students across India (1–4 members per team) across Undergraduate, Postgraduate, Engineering, Management, Arts, Commerce, Sciences, Law, Medical, and other streams. Cross-college, cross-year, and multidisciplinary teams are welcome.',
   },
   {
-    question: 'Does every team attend the Delhi round?',
-    answer: 'No. The first shortlist is announced on 11 January 2027, followed by mentorship on 13–15 January. Teams selected to attend the Delhi grand finale are announced on 17 January 2027.',
+    question: 'How does the Delhi NCR Grand Finale work?',
+    answer: 'Top 75 teams from Stage 1 are shortlisted for the offline Grand Finale in Delhi NCR on 23 January 2027 (9:00 AM – 7:00 PM IST), featuring live pitching, jury Q&A, a stand-up comedy session, and the same-day award ceremony.',
   },
   {
     question: 'What are Impulse Credits? Am I selling my project?',
-    answer: 'Impulse Credits are a competition mechanism, not real money. Judges use them to express the value they place on a solution. You pitch and defend that value; you are not being asked to sell your company. The offer rules and how credits contribute to final rankings are still to be finalized in the official rulebook.',
+    answer: 'Impulse Credits are a competition mechanism, not real money. Sharks award credits during your pitch to evaluate your solution; the team with the highest total credits wins. You are not selling your company.',
   },
   {
-    question: 'What details are still to be confirmed?',
-    answer: 'The exact Delhi venue, registration link, problem-release platform, detailed submission format, eligibility, pitch timings and scoring rules are still to be confirmed. The grand finale is on ' + finaleDate + '.',
+    question: 'What details are still to be announced?',
+    answer: 'Tracks/problem statements and the exact Delhi NCR venue address will be announced soon. Official registration is live on Unstop until 10 January 2027.',
   },
 ];
 
@@ -211,30 +209,59 @@ export default function SharkHack() {
               <p className="shark-hero-tagline">Don’t just build. <span>Make them believe.</span></p>
               <p className="shark-hero-description">Build a solution to a surprise problem. Earn your place in the Delhi final, then pitch, demonstrate and negotiate its value with the Sharks.</p>
               <div className="shark-hero-actions">
+                <a
+                  href={UNSTOP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={'shark-primary-button' + focusStyle}
+                >
+                  <span>Register on Unstop</span>
+                  <span className="shark-button-arrow"><ArrowRight aria-hidden="true" /></span>
+                </a>
                 <button type="button" onClick={() => selectSection('timeline', true)} className={'shark-secondary-button' + focusStyle}><span>Explore the timeline</span><span className="shark-button-arrow"><ArrowRight aria-hidden="true" /></span></button>
               </div>
-              <p className="shark-hero-note"><CheckCircle2 aria-hidden="true" /> No PPT or solution needed at registration.</p>
-              <button type="button" onClick={() => selectSection('prizes', true)} className={'shark-rewards-preview' + focusStyle}><Trophy aria-hidden="true" /><span>₹1 lakh+ prize pool (in-kind + cash)</span><ArrowRight aria-hidden="true" /></button>
+              <p className="shark-hero-note"><CheckCircle2 aria-hidden="true" /> Stage 1 Live until 10 Jan 2027 · Official PPT template + working prototype required.</p>
+              <button type="button" onClick={() => selectSection('prizes', true)} className={'shark-rewards-preview' + focusStyle}><Trophy aria-hidden="true" /><span>₹10,00,000+ in Developer Credits, PPIs &amp; Goodies</span><ArrowRight aria-hidden="true" /></button>
               <div className="shark-hero-process" aria-label="Build, pitch, negotiate, close"><span><Code2 aria-hidden="true" />Build</span><ArrowRight aria-hidden="true" /><span><Mic2 aria-hidden="true" />Pitch</span><ArrowRight aria-hidden="true" /><span><Handshake aria-hidden="true" />Negotiate</span><ArrowRight aria-hidden="true" /><span><Flag aria-hidden="true" />Close</span></div>
             </div>
             <dl className="shark-event-facts">
               <div className="shark-fact-card">
                 <dt><span className="shark-fact-icon"><Calendar aria-hidden="true" /></span> Grand finale date</dt>
-                <dd><strong>23 Jan</strong><span className="shark-fact-unit">2027 · Grand finale</span><span className="shark-fact-note"><Clock3 aria-hidden="true" /> Registration opens 1 Nov 2026</span></dd>
+                <dd><strong>23 Jan</strong><span className="shark-fact-unit">2027 · 9 AM – 7 PM IST</span><span className="shark-fact-note"><Clock3 aria-hidden="true" /> Stage 1 closes 10 Jan 2027</span></dd>
               </div>
               <div className="shark-fact-card">
                 <dt><span className="shark-fact-icon"><MapPin aria-hidden="true" /></span> The offline final</dt>
-                <dd><strong>Delhi</strong><span className="shark-fact-unit">For shortlisted teams</span><span className="shark-fact-note">Venue to be confirmed</span></dd>
+                <dd><strong>Delhi NCR</strong><span className="shark-fact-unit">Top 75 shortlisted teams</span><span className="shark-fact-note">Exact venue TBA</span></dd>
               </div>
               <div className="shark-fact-card">
-                <dt><span className="shark-fact-icon"><Users aria-hidden="true" /></span> Your team</dt>
-                <dd><strong>2–4</strong><span className="shark-fact-unit">Participants per team</span><span className="shark-fact-note">No PPT needed to register</span></dd>
+                <dt><span className="shark-fact-icon"><Users aria-hidden="true" /></span> Eligibility &amp; team</dt>
+                <dd><strong>1–4</strong><span className="shark-fact-unit">College students across India</span><span className="shark-fact-note">UG/PG · Cross-college &amp; multidisciplinary</span></dd>
               </div>
               <div className="shark-fact-card shark-fact-prize">
-                <dt><span className="shark-fact-icon"><Trophy aria-hidden="true" /></span> Prizes & rewards</dt>
-                <dd><strong>₹1 lakh+</strong><span className="shark-fact-unit">Prize pool · In-kind + cash</span><span className="shark-fact-note">Dedicated Women-in-Tech prize</span></dd>
+                <dt><span className="shark-fact-icon"><Trophy aria-hidden="true" /></span> Prizes &amp; hiring</dt>
+                <dd><strong>₹10L+</strong><span className="shark-fact-unit">Developer credits &amp; perks</span><span className="shark-fact-note">PPIs, internships &amp; Women-in-Tech prize</span></dd>
               </div>
             </dl>
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-[#9AA8C2]">
+              <span className="font-mono uppercase tracking-wider text-[#93C5FD]">WhatsApp Community:</span>
+              <a
+                href={WHATSAPP_GUIDELINES_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={'underline hover:text-white transition-colors' + focusStyle}
+              >
+                Official Announcements Group ↗
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href={WHATSAPP_CONNECT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={'underline hover:text-white transition-colors' + focusStyle}
+              >
+                Participant Connect Group ↗
+              </a>
+            </div>
           </div>
           </div>
         </section>
@@ -288,23 +315,24 @@ export default function SharkHack() {
             </div>
             <div className="shark-prize-grid">
               {[
-                { place: 'First place', rank: '1', badge: '1ST', className: 'main', icon: Trophy },
-                { place: 'Second place', rank: '2', badge: '2ND', className: 'second', icon: Award },
-                { place: 'Third place', rank: '3', badge: '3RD', className: 'third', icon: Award },
-              ].map(({ place, rank, badge, className, icon: Icon }) => (
+                { place: 'First place', rank: '1', badge: '1ST', className: 'main', icon: Trophy, detail: 'Pre-Placement Interview (PPI), $5,000+ developer credits, remote internship interviews & exclusive goodies.' },
+                { place: 'Second place', rank: '2', badge: '2ND', className: 'second', icon: Award, detail: 'Pre-Placement Interview (PPI), $3,500+ developer credits, remote internship interviews & exclusive goodies.' },
+                { place: 'Third place', rank: '3', badge: '3RD', className: 'third', icon: Award, detail: 'Pre-Placement Interview (PPI), $3,000+ developer credits, remote internship interviews & exclusive goodies.' },
+              ].map(({ place, rank, badge, className, icon: Icon, detail }) => (
                 <article key={rank} className={'shark-prize-card shark-prize-card-' + className}>
                   <div className="shark-prize-top"><span className="shark-prize-icon"><Icon aria-hidden="true" /></span><span>{badge}</span></div>
+                  <p className="shark-prize-description relative z-10">{detail}</p>
                   <span className="shark-prize-rank" aria-hidden="true">{rank}</span>
                   <h3>{place}</h3>
                 </article>
               ))}
             </div>
             <section className="shark-special-prizes" aria-labelledby="special-prizes-title">
-              <h3 id="special-prizes-title">Special Hack Categories</h3>
+              <h3 id="special-prizes-title">Special Hack Categories &amp; Perks</h3>
               <article className="shark-special-prize-card">
                 <span className="shark-special-prize-icon"><Users aria-hidden="true" /></span>
-                <h4>Women-in-Tech Prize</h4>
-                <p className="shark-prize-description">A dedicated prize for eligible all-women teams.</p>
+                <h4>Best All-Women Team</h4>
+                <p className="shark-prize-description">Free 1-year domain registration &amp; exclusive goodies. All eligible participants receive a participation certificate (released within 30 days).</p>
               </article>
             </section>
           </div>

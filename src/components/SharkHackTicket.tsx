@@ -254,39 +254,41 @@ export default function SharkHackTicket({ className = '' }: SharkHackTicketProps
 
                 {/* Tagline */}
                 <p className="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mb-6 font-sans">
-                  Our flagship 36-hour offline hackathon. Shortlisted teams build production software and pitch live to Sharks in New Delhi.
+                  National 2-stage hackathon. Submit your PPT &amp; prototype online, then shortlisted Top 75 teams pitch live to Sharks in Delhi NCR.
                 </p>
 
                 {/* Event Meta Badges */}
                 <div className="flex flex-wrap gap-2.5 sm:gap-3 text-xs font-mono font-semibold text-gray-300 mb-8">
                   <span className="inline-flex items-center gap-1.5 bg-space-900/90 border border-white/10 px-3 py-1.5 rounded-lg shadow-sm">
-                    <Calendar className="w-3.5 h-3.5 text-blue-400" /> Jan 23, 2027
+                    <Calendar className="w-3.5 h-3.5 text-blue-400" /> Jan 23, 2027 (Deadline: Jan 10)
                   </span>
                   <span className="inline-flex items-center gap-1.5 bg-space-900/90 border border-white/10 px-3 py-1.5 rounded-lg shadow-sm">
-                    <MapPin className="w-3.5 h-3.5 text-pink-400" /> Offline / New Delhi
+                    <MapPin className="w-3.5 h-3.5 text-pink-400" /> Delhi NCR (Grand Finale)
                   </span>
                   <span className="inline-flex items-center gap-1.5 bg-space-900/90 border border-white/10 px-3 py-1.5 rounded-lg shadow-sm">
-                    <Trophy className="w-3.5 h-3.5 text-yellow-400" /> ₹1 Lakh+ Prize Pool
+                    <Trophy className="w-3.5 h-3.5 text-yellow-400" /> ₹10L+ Credits, PPIs &amp; Goodies
                   </span>
                 </div>
               </div>
 
               {/* Bottom Actions */}
               <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
-                <Link
-                  to="/shark-hack"
+                <a
+                  href="https://unstop.com/o/yMCDfb3?utm_medium=Share&utm_source=ektayad92074&utm_campaign=Online_coding_challenge"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white text-space-950 hover:bg-[#F2F6FF] font-sans font-bold text-xs tracking-wider uppercase transition-all duration-300 shadow-[0_4px_20px_rgba(255,255,255,0.25)] hover:shadow-[0_6px_28px_rgba(255,255,255,0.4)]"
                 >
-                  <span>EXPLORE SHARKHACK</span>
-                  <ArrowRight aria-hidden="true" className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </Link>
+                  <span>REGISTER ON UNSTOP</span>
+                  <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
 
                 <Link
-                  to="/events"
+                  to="/shark-hack"
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-gray-200 hover:text-white font-sans font-semibold text-xs tracking-wider uppercase transition-all duration-300"
                 >
-                  <span>ALL EVENTS</span>
-                  <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-gray-400" />
+                  <span>DETAILS</span>
+                  <ArrowRight aria-hidden="true" className="w-3.5 h-3.5 text-gray-400" />
                 </Link>
               </div>
             </div>

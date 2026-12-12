@@ -1,5 +1,5 @@
-import { ArrowUpRight, Award, Gift, Sparkles } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Award, Gift, Mail, Phone, Sparkles, User, X } from 'lucide-react';
 
 interface SponsorItem {
   id: string;
@@ -23,9 +23,8 @@ const ECOSYSTEM_SPONSORS: SponsorItem[] = [
   {
     id: 'prune',
     name: 'Prune',
-    role: 'Ecosystem / Track Partner',
+    role: 'Ecosystem Partner',
     logoSrc: '/images/sponsors/prune.png',
-    href: 'https://www.withprune.com',
     accent: 'pink',
   },
   {
@@ -49,7 +48,7 @@ const INKIND_SPONSORS: SponsorItem[] = [
   {
     id: 'cobuild',
     name: 'CoBuild',
-    role: 'In-Kind Sponsor',
+    role: 'Associate Sponsor',
     logoSrc: '/images/sponsors/cobuild.jpg',
     accent: 'amber',
   },
@@ -121,6 +120,17 @@ function SponsorCard({
 }
 
 export default function SharkSponsorCloud() {
+  const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setModalOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [modalOpen]);
+
   return (
     <div className="w-full">
       {/* Utility Header Row */}
@@ -128,12 +138,13 @@ export default function SharkSponsorCloud() {
         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9AA8C2]">
           OUR SPONSORS
         </span>
-        <Link
-          to="/community#community-connect-title"
-          className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#60A5FA] hover:text-[#F472B6] transition-colors"
+        <button
+          type="button"
+          onClick={() => setModalOpen(true)}
+          className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#60A5FA] hover:text-[#F472B6] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] rounded"
         >
           BECOME A SPONSOR <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-        </Link>
+        </button>
       </div>
 
       {/* Elevated Obsidian Tiered Cloud */}
@@ -161,11 +172,11 @@ export default function SharkSponsorCloud() {
             </div>
           </div>
 
-          {/* Tier 3: In-Kind Sponsors */}
+          {/* Tier 3: In-Kind & Associate Sponsors */}
           <div className="lg:col-span-4 flex flex-col">
             <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#F2F6FF]">
               <Gift className="w-3.5 h-3.5 text-[#FBBF24]" aria-hidden="true" />
-              <span>In-Kind Sponsors</span>
+              <span>In-Kind &amp; Associate Sponsors</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {INKIND_SPONSORS.map((item) => (
@@ -175,6 +186,71 @@ export default function SharkSponsorCloud() {
           </div>
         </div>
       </div>
+
+      {/* Become a Sponsor Modal */}
+      {modalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+          onClick={() => setModalOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="sponsor-modal-title"
+        >
+          <div
+            className="relative w-full max-w-md rounded-2xl border border-[#1E2A44] bg-[#0E1626] p-6 sm:p-7 text-[#F2F6FF] shadow-[0_24px_64px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.06)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 mb-5">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#60A5FA]">
+                  PARTNERSHIPS · SHARK HACK 2027
+                </span>
+                <h3 id="sponsor-modal-title" className="mt-1 text-xl font-semibold tracking-tight">
+                  Become a Sponsor
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                aria-label="Close sponsor details"
+                className="rounded-lg border border-[#1E2A44] bg-[#070B14] p-2 text-[#9AA8C2] hover:text-white hover:border-[#60A5FA]/50 transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="space-y-3 rounded-xl border border-[#1E2A44] bg-[#070B14]/80 p-4">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#2563EB]/15 border border-[#60A5FA]/30 text-[#60A5FA]">
+                  <User className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-[#F2F6FF]">Ekta Chauhan</p>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#9AA8C2]">Founder</p>
+                </div>
+              </div>
+
+              <div className="h-px bg-[#1E2A44]" />
+
+              <a
+                href="mailto:ekta.chauhan1386@gmail.com"
+                className="flex items-center gap-3 text-sm text-[#93C5FD] hover:text-white transition-colors break-all"
+              >
+                <Mail className="w-4 h-4 shrink-0 text-[#60A5FA]" aria-hidden="true" />
+                <span>ekta.chauhan1386@gmail.com</span>
+              </a>
+
+              <a
+                href="tel:9999465086"
+                className="flex items-center gap-3 text-sm text-[#93C5FD] hover:text-white transition-colors"
+              >
+                <Phone className="w-4 h-4 shrink-0 text-[#F472B6]" aria-hidden="true" />
+                <span>9999465086</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

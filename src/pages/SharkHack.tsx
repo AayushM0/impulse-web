@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Calendar, ChevronDown, Coins, MapPin, Trophy, Users, FileText, Code2, Flag, CheckCircle2, Clock3, ClipboardList, Mic2, MonitorPlay, MessagesSquare, Handshake, GraduationCap, Sparkles, Award, Building2, LayoutGrid, CircleHelp, X } from 'lucide-react';
 import Footer from '@/components/Footer';
 import SharkRegistrationButton from '@/components/SharkRegistrationButton';
+import SharkSponsorCloud from '@/components/SharkSponsorCloud';
 import SharkTimeline from '@/components/OceanSharkTimeline';
 import { SectionKicker } from '@/components/ui';
 import { useEventReveals } from '@/hooks/useEventReveals';
@@ -341,10 +342,7 @@ export default function SharkHack() {
         <section id="partners" {...panelProps('partners')} className="shark-section shark-partners-section">
           <div className="shark-content-width">
             <div className="shark-section-heading"><div><SectionKicker number="04" label="PARTNERS // ECOSYSTEM" className="mb-4" /><h2>Our sponsors.<br /><em>Our community partners.</em></h2></div></div>
-            <div className="shark-partner-grid">
-              <div className="shark-partner-card"><div className="shark-partner-heading"><span className="shark-colour-icon"><Building2 aria-hidden="true" /></span><h3>Sponsors</h3></div><div className="shark-partner-empty"><p>To be announced</p></div></div>
-              <div className="shark-partner-card"><div className="shark-partner-heading"><span className="shark-colour-icon"><Handshake aria-hidden="true" /></span><h3>Community Partners</h3></div><div className="shark-partner-empty"><p>To be announced</p></div></div>
-            </div>
+            <SharkSponsorCloud />
           </div>
         </section>
 

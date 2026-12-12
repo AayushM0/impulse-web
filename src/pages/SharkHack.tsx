@@ -341,7 +341,7 @@ export default function SharkHack() {
 
         <section id="partners" {...panelProps('partners')} className="shark-section shark-partners-section">
           <div className="shark-content-width">
-            <div className="shark-section-heading"><div><SectionKicker number="04" label="PARTNERS // ECOSYSTEM" className="mb-4" /><h2>Our sponsors.<br /><em>Our community partners.</em></h2></div></div>
+            <div className="shark-section-heading"><div><SectionKicker number="04" label="SPONSORS // ECOSYSTEM" className="mb-4" /><h2>Our sponsors.<br /><em>Powered by Unstop.</em></h2></div></div>
             <SharkSponsorCloud />
           </div>
         </section>

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Award, Handshake, Layers, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Award, Gift, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 interface SponsorItem {
@@ -7,15 +7,15 @@ interface SponsorItem {
   role: string;
   logoSrc: string;
   href?: string;
-  accent: 'blue' | 'pink' | 'indigo' | 'violet';
+  accent: 'blue' | 'pink' | 'violet' | 'amber';
 }
 
-const PLATFORM_PARTNER: SponsorItem = {
+const POWERED_BY_PARTNER: SponsorItem = {
   id: 'unstop',
   name: 'Unstop',
-  role: 'Platform Partner',
+  role: 'Powered By · Platform Partner',
   logoSrc: '/images/sponsors/unstop.svg',
-  href: 'https://tinyurl.com/2e22wv64',
+  href: 'https://unstop.com',
   accent: 'blue',
 };
 
@@ -23,16 +23,10 @@ const ECOSYSTEM_SPONSORS: SponsorItem[] = [
   {
     id: 'prune',
     name: 'Prune',
-    role: 'Ecosystem & Track Partner',
+    role: 'Ecosystem / Track Partner',
     logoSrc: '/images/sponsors/prune.png',
+    href: 'https://www.withprune.com',
     accent: 'pink',
-  },
-  {
-    id: 'codecrafters',
-    name: 'CodeCrafters',
-    role: 'Developer Partner',
-    logoSrc: '/images/sponsors/codecrafters.svg',
-    accent: 'blue',
   },
   {
     id: 'dot-xyz',
@@ -43,11 +37,29 @@ const ECOSYSTEM_SPONSORS: SponsorItem[] = [
   },
 ];
 
+const INKIND_SPONSORS: SponsorItem[] = [
+  {
+    id: 'codecrafters',
+    name: 'CodeCrafters',
+    role: 'In-Kind Sponsor',
+    logoSrc: '/images/sponsors/codecrafters.svg',
+    href: 'https://codecrafters.io',
+    accent: 'blue',
+  },
+  {
+    id: 'cobuild',
+    name: 'CoBuild',
+    role: 'In-Kind Sponsor',
+    logoSrc: '/images/sponsors/cobuild.jpg',
+    accent: 'amber',
+  },
+];
+
 const ACCENT_RING: Record<SponsorItem['accent'], string> = {
   blue: 'hover:border-[#60A5FA]/50 hover:shadow-[0_8px_28px_rgba(37,99,235,0.18)]',
   pink: 'hover:border-[#F472B6]/50 hover:shadow-[0_8px_28px_rgba(236,72,153,0.18)]',
-  indigo: 'hover:border-[#818CF8]/50 hover:shadow-[0_8px_28px_rgba(99,102,241,0.18)]',
   violet: 'hover:border-[#A78BFA]/50 hover:shadow-[0_8px_28px_rgba(139,92,246,0.18)]',
+  amber: 'hover:border-[#FBBF24]/50 hover:shadow-[0_8px_28px_rgba(251,191,36,0.16)]',
 };
 
 function SponsorCard({
@@ -59,7 +71,7 @@ function SponsorCard({
 }) {
   const baseClass = `group relative flex flex-col items-center justify-center text-center rounded-xl border border-[#1E2A44] bg-[#0E1626] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] ${
     ACCENT_RING[item.accent]
-  } ${featured ? 'p-6 min-h-[176px] w-full' : 'p-4 min-h-[138px]'}`;
+  } ${featured ? 'p-6 min-h-[176px] w-full' : 'p-4 min-h-[150px]'}`;
 
   const inner = (
     <>
@@ -97,8 +109,8 @@ function SponsorCard({
         href={item.href}
         target="_blank"
         rel="noopener noreferrer"
-        className={baseClass}
         aria-label={`${item.name} — ${item.role} (opens in new tab)`}
+        className={baseClass}
       >
         {inner}
       </a>
@@ -114,7 +126,7 @@ export default function SharkSponsorCloud() {
       {/* Utility Header Row */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1">
         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9AA8C2]">
-          OUR SPONSORS &amp; PARTNERS
+          OUR SPONSORS
         </span>
         <Link
           to="/community#community-connect-title"
@@ -127,50 +139,39 @@ export default function SharkSponsorCloud() {
       {/* Elevated Obsidian Tiered Cloud */}
       <div className="rounded-[20px] border border-[#1E2A44] bg-[#0A101E] p-5 sm:p-7 shadow-[0_18px_48px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.04)]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Tier 1: Featured Platform Partner */}
+          {/* Tier 1: Powered By */}
           <div className="lg:col-span-3 flex flex-col">
             <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#F2F6FF]">
               <Sparkles className="w-3.5 h-3.5 text-[#60A5FA]" aria-hidden="true" />
-              <span>Platform Partner</span>
+              <span>Powered By</span>
             </div>
-            <SponsorCard item={PLATFORM_PARTNER} featured />
+            <SponsorCard item={POWERED_BY_PARTNER} featured />
           </div>
 
-          {/* Tier 2: Main Ecosystem & Track Sponsors */}
-          <div className="lg:col-span-6 flex flex-col">
+          {/* Tier 2: Ecosystem & Domain Partners */}
+          <div className="lg:col-span-5 flex flex-col">
             <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#F2F6FF]">
               <Award className="w-3.5 h-3.5 text-[#F472B6]" aria-hidden="true" />
-              <span>Ecosystem &amp; Track Sponsors</span>
+              <span>Ecosystem &amp; Domain Partners</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {ECOSYSTEM_SPONSORS.map((item) => (
                 <SponsorCard key={item.id} item={item} />
               ))}
             </div>
           </div>
 
-          {/* Tier 3: Community Partners (Compact supporting slot) */}
-          <div className="lg:col-span-3 flex flex-col">
+          {/* Tier 3: In-Kind Sponsors */}
+          <div className="lg:col-span-4 flex flex-col">
             <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#F2F6FF]">
-              <Handshake className="w-3.5 h-3.5 text-[#93C5FD]" aria-hidden="true" />
-              <span>Community Partners</span>
+              <Gift className="w-3.5 h-3.5 text-[#FBBF24]" aria-hidden="true" />
+              <span>In-Kind Sponsors</span>
             </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              {[1, 2].map((slot) => (
-                <div
-                  key={slot}
-                  className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#1E2A44] bg-[#070B14]/70 p-3 min-h-[82px] text-center"
-                >
-                  <Layers className="w-4 h-4 text-[#9AA8C2]/50 mb-1" aria-hidden="true" />
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#9AA8C2]/70">
-                    TBA
-                  </span>
-                </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {INKIND_SPONSORS.map((item) => (
+                <SponsorCard key={item.id} item={item} />
               ))}
             </div>
-            <p className="mt-2.5 text-[11px] text-[#9AA8C2]/80 text-center lg:text-left">
-              Community partners announcing soon.
-            </p>
           </div>
         </div>
       </div>

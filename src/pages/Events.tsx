@@ -24,7 +24,7 @@ const upcomingEvents = [
     location: 'Delhi NCR',
     locationNote: 'Venue to be confirmed',
     team: '1–4 per team',
-    rewards: '₹10L+ in developer credits, PPIs & goodies',
+    rewards: '₹36,000 cash + ₹10L+ in developer credits, PPIs & goodies',
     registrationNote: 'Stage 1 Live until 10 Jan 2027',
     registrationUrl: 'https://unstop.com/o/yMCDfb3?utm_medium=Share&utm_source=ektayad92074&utm_campaign=Online_coding_challenge',
     href: '/events/shark-hack',

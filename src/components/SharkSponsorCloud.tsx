@@ -7,19 +7,30 @@ interface SponsorItem {
   role: string;
   logoSrc: string;
   href?: string;
+  darkBadge?: boolean;
+  wideLogo?: boolean;
   accent: 'blue' | 'pink' | 'violet' | 'amber';
 }
 
 const POWERED_BY_PARTNER: SponsorItem = {
   id: 'unstop',
   name: 'Unstop',
-  role: 'Powered By · Platform Partner',
+  role: 'Co-Powered By · Platform Partner',
   logoSrc: '/images/sponsors/unstop.svg',
   href: 'https://unstop.com',
   accent: 'blue',
 };
 
 const ECOSYSTEM_SPONSORS: SponsorItem[] = [
+  {
+    id: 'root2rise',
+    name: 'Root2Rise',
+    role: 'Official Career Partner',
+    logoSrc: '/images/sponsors/root2rise.png',
+    darkBadge: true,
+    wideLogo: true,
+    accent: 'blue',
+  },
   {
     id: 'prune',
     name: 'Prune',
@@ -75,8 +86,14 @@ function SponsorCard({
   const inner = (
     <>
       <div
-        className={`mb-3 flex items-center justify-center rounded-xl bg-white/95 shadow-sm transition-transform duration-200 group-hover:scale-105 ${
-          featured ? 'w-16 h-16 p-2.5' : 'w-14 h-14 p-2'
+        className={`mb-3 flex items-center justify-center rounded-xl shadow-sm transition-transform duration-200 group-hover:scale-105 ${
+          item.darkBadge ? 'bg-[#070B14] border border-[#1E2A44]' : 'bg-white/95'
+        } ${
+          featured
+            ? 'w-16 h-16 p-2.5'
+            : item.wideLogo
+              ? 'w-28 h-14 px-2.5 py-2'
+              : 'w-14 h-14 p-2'
         }`}
       >
         <img
@@ -150,22 +167,22 @@ export default function SharkSponsorCloud() {
       {/* Elevated Obsidian Tiered Cloud */}
       <div className="rounded-[20px] border border-[#1E2A44] bg-[#0A101E] p-5 sm:p-7 shadow-[0_18px_48px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.04)]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Tier 1: Powered By */}
+          {/* Tier 1: Co-Powered By */}
           <div className="lg:col-span-3 flex flex-col">
             <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#F2F6FF]">
               <Sparkles className="w-3.5 h-3.5 text-[#60A5FA]" aria-hidden="true" />
-              <span>Powered By</span>
+              <span>Co-Powered By</span>
             </div>
             <SponsorCard item={POWERED_BY_PARTNER} featured />
           </div>
 
-          {/* Tier 2: Ecosystem & Domain Partners */}
-          <div className="lg:col-span-5 flex flex-col">
+          {/* Tier 2: Ecosystem, Career & Domain Partners */}
+          <div className="lg:col-span-6 flex flex-col">
             <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#F2F6FF]">
               <Award className="w-3.5 h-3.5 text-[#F472B6]" aria-hidden="true" />
-              <span>Ecosystem &amp; Domain Partners</span>
+              <span>Ecosystem, Career &amp; Domain Partners</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {ECOSYSTEM_SPONSORS.map((item) => (
                 <SponsorCard key={item.id} item={item} />
               ))}
@@ -173,12 +190,12 @@ export default function SharkSponsorCloud() {
           </div>
 
           {/* Tier 3: In-Kind & Associate Sponsors */}
-          <div className="lg:col-span-4 flex flex-col">
+          <div className="lg:col-span-3 flex flex-col">
             <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#F2F6FF]">
               <Gift className="w-3.5 h-3.5 text-[#FBBF24]" aria-hidden="true" />
-              <span>In-Kind &amp; Associate Sponsors</span>
+              <span>In-Kind &amp; Associate</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3">
               {INKIND_SPONSORS.map((item) => (
                 <SponsorCard key={item.id} item={item} />
               ))}

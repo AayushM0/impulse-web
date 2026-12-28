@@ -222,7 +222,7 @@ export default function SharkHack() {
                 <button type="button" onClick={() => selectSection('timeline', true)} className={'shark-secondary-button' + focusStyle}><span>Explore the timeline</span><span className="shark-button-arrow"><ArrowRight aria-hidden="true" /></span></button>
               </div>
               <p className="shark-hero-note"><CheckCircle2 aria-hidden="true" /> Stage 1 Live until 10 Jan 2027 · Official PPT template + working prototype required.</p>
-              <button type="button" onClick={() => selectSection('prizes', true)} className={'shark-rewards-preview' + focusStyle}><Trophy aria-hidden="true" /><span>₹10,00,000+ in Developer Credits, PPIs &amp; Goodies</span><ArrowRight aria-hidden="true" /></button>
+              <button type="button" onClick={() => selectSection('prizes', true)} className={'shark-rewards-preview' + focusStyle}><Trophy aria-hidden="true" /><span>₹36,000 Cash Prize + ₹10,00,000+ in Developer Credits, PPIs &amp; Goodies</span><ArrowRight aria-hidden="true" /></button>
               <div className="shark-hero-process" aria-label="Build, pitch, negotiate, close"><span><Code2 aria-hidden="true" />Build</span><ArrowRight aria-hidden="true" /><span><Mic2 aria-hidden="true" />Pitch</span><ArrowRight aria-hidden="true" /><span><Handshake aria-hidden="true" />Negotiate</span><ArrowRight aria-hidden="true" /><span><Flag aria-hidden="true" />Close</span></div>
             </div>
             <dl className="shark-event-facts">
@@ -240,7 +240,7 @@ export default function SharkHack() {
               </div>
               <div className="shark-fact-card shark-fact-prize">
                 <dt><span className="shark-fact-icon"><Trophy aria-hidden="true" /></span> Prizes &amp; hiring</dt>
-                <dd><strong>₹10L+</strong><span className="shark-fact-unit">Developer credits &amp; perks</span><span className="shark-fact-note">PPIs, internships &amp; Women-in-Tech prize</span></dd>
+                <dd><strong>₹36,000</strong><span className="shark-fact-unit">Cash prize + ₹10L+ credits</span><span className="shark-fact-note">PPIs, internships &amp; Women-in-Tech prize</span></dd>
               </div>
             </dl>
             <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-[#9AA8C2]">
@@ -311,6 +311,10 @@ export default function SharkHack() {
               <div>
                 <SectionKicker number="03" label="REWARDS // PRIZE POOL" className="mb-4" />
                 <h2 id="prizes-title">Prizes</h2>
+                <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#60A5FA]/35 bg-[#0E1626] px-4 py-1.5 font-mono text-xs font-semibold text-[#93C5FD]">
+                  <Coins className="w-3.5 h-3.5 text-[#F472B6]" aria-hidden="true" />
+                  <span>₹36,000 Cash Prize Pool + ₹10,00,000+ in Developer Credits, PPIs &amp; Goodies</span>
+                </p>
               </div>
               <div className="shark-section-symbol" aria-hidden="true"><Trophy /></div>
             </div>

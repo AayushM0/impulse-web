@@ -266,7 +266,7 @@ export default function SharkHackTicket({ className = '' }: SharkHackTicketProps
                     <MapPin className="w-3.5 h-3.5 text-pink-400" /> Delhi NCR (Grand Finale)
                   </span>
                   <span className="inline-flex items-center gap-1.5 bg-space-900/90 border border-white/10 px-3 py-1.5 rounded-lg shadow-sm">
-                    <Trophy className="w-3.5 h-3.5 text-yellow-400" /> ₹10L+ Credits, PPIs &amp; Goodies
+                    <Trophy className="w-3.5 h-3.5 text-yellow-400" /> ₹36K Cash + ₹10L+ Credits &amp; PPIs
                   </span>
                 </div>
               </div>

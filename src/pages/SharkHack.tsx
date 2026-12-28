@@ -320,9 +320,9 @@ export default function SharkHack() {
             </div>
             <div className="shark-prize-grid">
               {[
-                { place: 'First place', rank: '1', badge: '1ST', className: 'main', icon: Trophy, detail: 'Pre-Placement Interview (PPI), $5,000+ developer credits, remote internship interviews & exclusive goodies.' },
-                { place: 'Second place', rank: '2', badge: '2ND', className: 'second', icon: Award, detail: 'Pre-Placement Interview (PPI), $3,500+ developer credits, remote internship interviews & exclusive goodies.' },
-                { place: 'Third place', rank: '3', badge: '3RD', className: 'third', icon: Award, detail: 'Pre-Placement Interview (PPI), $3,000+ developer credits, remote internship interviews & exclusive goodies.' },
+                { place: 'First place', rank: '1', badge: '1ST', className: 'main', icon: Trophy, detail: '₹16,000 Cash Prize + Pre-Placement Interview (PPI), $5,000+ developer credits, remote internship interviews & exclusive goodies.' },
+                { place: 'Second place', rank: '2', badge: '2ND', className: 'second', icon: Award, detail: '₹12,000 Cash Prize + Pre-Placement Interview (PPI), $3,500+ developer credits, remote internship interviews & exclusive goodies.' },
+                { place: 'Third place', rank: '3', badge: '3RD', className: 'third', icon: Award, detail: '₹8,000 Cash Prize + Pre-Placement Interview (PPI), $3,000+ developer credits, remote internship interviews & exclusive goodies.' },
               ].map(({ place, rank, badge, className, icon: Icon, detail }) => (
                 <article key={rank} className={'shark-prize-card shark-prize-card-' + className}>
                   <div className="shark-prize-top"><span className="shark-prize-icon"><Icon aria-hidden="true" /></span><span>{badge}</span></div>
